@@ -54,7 +54,7 @@ export const site = {
   photo: "/headshot.webp",
   photoAlt: "Paige Eaton smiling, in a black turtleneck, against a grey backdrop",
   // Shown in the dark announcement bar at the top. Leave empty to hide the bar.
-  availability: "Booking for December ’26",
+  availability: "Taking on new projects",
   // The title and description search results and link previews show for the home page
   seoTitle: "Shopify design and ecommerce marketing | Product Paige",
   metaDescription:
@@ -265,6 +265,8 @@ export const blog = {
   href: "" as string,
   // On a post page
   tocLabel: "Contents",
+  // The small label on the blue card at the end of each post
+  ctaLabel: "Work with me",
   // The credits under a post's title
   meta: { published: "Posted", readTime: "Read time", author: "Author" },
   moreHeading: "More from the scrapbook",
@@ -453,9 +455,11 @@ export const faq = {
   heading: "Questions I get asked",
   body: "Anything else, just ask.",
   items: [
-    { q: "How much does it cost?", a: "Ask Paige is $300. Projects start at $750 and refreshes at $2,500. You get a fixed price in writing before anything starts." },
-    { q: "How long does it take?", a: "A few days for Ask Paige, one to two weeks for a project, and three to four for a refresh." },
+    { q: "How much does it cost?", a: "Ask Paige is $300 flat. Single projects start at $750 and refreshes at $2,500. You get a fixed price in writing before anything starts." },
+    { q: "How long does it take?", a: "Ask Paige is a three-hour session. A single project takes one to two weeks, and a refresh three to four." },
     { q: "Does Ask Paige count toward a project?", a: "Yes. Book a project within 30 days and the $300 comes off the price." },
+    { q: "Do you only work with Shopify stores?", a: "Mostly. I’ve spent 13 years on Shopify, so that’s where I do my best work. On another platform? Ask anyway." },
+    { q: "How do you use AI?", a: "To build faster and test more ideas. Every word and every pixel still gets checked by me before it goes live." },
     { q: "What do I get at the end?", a: "The work, live, plus the Figma files, copy, code and templates. All yours." },
     { q: "What happens if the scope changes?", a: "Small tweaks are included. Anything new gets a written quote first." },
     { q: "Do you do monthly retainers?", a: "No. Every job is a fixed-price project. Need more? We scope the next one." },

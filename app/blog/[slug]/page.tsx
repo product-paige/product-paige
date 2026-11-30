@@ -141,10 +141,13 @@ export default async function BlogPostPage({ params }: { params: Promise<Params>
               </div>
               {/* The closing line and a button to the offer it points at */}
               {p.cta && (
-                <div className="mt-12 flex max-w-[680px] flex-wrap items-center justify-between gap-5 border-t border-grid pt-8">
-                  <p className="serif text-[clamp(22px,2vw,28px)] leading-[1.2] tracking-[-0.03em]">{p.cta.line}</p>
-                  <Button href={site.bookingUrl} interest={p.cta.interest} accent>{p.cta.button}</Button>
-                </div>
+                <aside className="folded on-dark paper mt-12 max-w-[680px] bg-accent p-6 text-white sm:p-8 lg:p-10">
+                  <p className="font-mono text-[11px] tracking-[0.12em] text-white/70 uppercase">{blog.ctaLabel}</p>
+                  <p className="serif mt-3 max-w-[24ch] text-[clamp(24px,2.25vw,32px)] leading-[1.15] tracking-[-0.03em] text-balance">{p.cta.line}</p>
+                  <div className="mt-6">
+                    <Button href={site.bookingUrl} interest={p.cta.interest} light>{p.cta.button}</Button>
+                  </div>
+                </aside>
               )}
             </div>
           </section>
