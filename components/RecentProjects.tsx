@@ -22,8 +22,19 @@ function BrowserWindow({ p, frame }: { p: Project; frame: string }) {
       {p.image ? (
         <Cover p={p} className="aspect-[16/10] w-full" />
       ) : (
-        <span className="grid aspect-[16/10] w-full place-items-center bg-paper text-ink">
-          <span className="serif text-[clamp(20px,2vw,28px)] tracking-[-0.03em]">{p.client}</span>
+        // Until it has a cover: a wireframe of a page in progress (nav, hero, two cards), softly blurred, with the name over it
+        <span className="relative block aspect-[16/10] w-full overflow-hidden bg-paper text-ink">
+          <span aria-hidden className="absolute inset-0 flex flex-col gap-[6%] p-[6%] opacity-70 blur-[1.5px]">
+            <span className="flex items-center justify-between"><i className="h-[6px] w-1/5 rounded-full bg-ink/15" /><i className="h-[6px] w-1/3 rounded-full bg-ink/10" /></span>
+            <span className="grid flex-1 grid-cols-[1.4fr_1fr] gap-[5%]">
+              <span className="flex flex-col justify-center gap-2"><i className="h-[10px] w-11/12 rounded-full bg-ink/15" /><i className="h-[10px] w-2/3 rounded-full bg-ink/15" /><i className="mt-2 h-[6px] w-1/2 rounded-full bg-ink/10" /><i className="mt-2 h-[14px] w-1/4 rounded-[3px] bg-accent/40" /></span>
+              <i className="block rounded-[3px] bg-scrap" />
+            </span>
+            <span className="grid grid-cols-3 gap-[4%]">{[0, 1, 2].map((n) => <i key={n} className="block aspect-[5/3] rounded-[3px] bg-ink/[0.06]" />)}</span>
+          </span>
+          <span className="absolute inset-0 grid place-items-center bg-paper/40">
+            <span className="serif text-[clamp(20px,2vw,28px)] tracking-[-0.03em]">{p.client}</span>
+          </span>
         </span>
       )}
     </span>

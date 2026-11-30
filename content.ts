@@ -298,8 +298,6 @@ export type Project = {
   problem: string;
   approach: string;
   outcome: string;
-  /** The one proof point under the description: a client quote, or a result as `quote` with `name` as its source. Until it's set, a placeholder shows. */
-  proof?: { quote: string; name: string };
   /** Not ready yet: its card shows a Coming soon badge and doesn't link, and it has no page. */
   comingSoon?: boolean;
 };
@@ -310,10 +308,12 @@ export const projects = {
   showsLabel: "Shows",
   // The link to the next one, at the bottom of a project page
   nextLabel: "Next project",
-  // Shown in place of a project's proof point until it has one
-  proofPlaceholder: { quote: "A client quote or one hard result goes here, e.g. “92% of visitors now come from Canada.”", name: "Client name, role (placeholder)" },
   // The button under a project's dropdowns; it opens the contact drawer
   cta: { label: "Let’s talk" },
+  // The blue card after a project's pictures. The second line names the offer the project shows, with its price.
+  closing: { label: "Work with me", line: "Want a store built like this?", offer: (name: string, price: string) => `That’s a ${name}, ${price.charAt(0).toLowerCase()}${price.slice(1)}.` },
+  // The row at the bottom while there's no other project page to link to
+  moreLink: { label: "Keep reading", title: "The scrapbook", href: "/#blog" },
   // On a project card that isn't ready yet
   comingSoonLabel: "Coming soon",
   items: [
@@ -325,9 +325,9 @@ export const projects = {
       role: "Brand and build",
       image: "/projects/backspace-body.webp",
       gallery: [
-        { src: "/projects/backspace-body/conditioner.webp", caption: "Conditioner" },
-        { src: "/projects/backspace-body/body-lotion.webp", caption: "Body lotion" },
-        { src: "/projects/backspace-body/shampoo.webp", caption: "Shampoo" },
+        { src: "/projects/backspace-body/conditioner.webp", caption: "Conditioner, one of 21 products" },
+        { src: "/projects/backspace-body/body-lotion.webp", caption: "Body lotion, refill-first like the whole range" },
+        { src: "/projects/backspace-body/shampoo.webp", caption: "Shampoo, fragrance-free, for the whole family" },
       ],
       tagline: "A body care brand that doesn’t exist, built like it does",
       summary:

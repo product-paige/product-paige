@@ -8,8 +8,8 @@ import { sansTitle } from "./ui";
  * ordinary sentence-case text, as on the FAQs). One answer at a time: opening a
  * question closes the one before it. The first starts open.
  */
-export function Faq({ items, plain = false, rows = false }: { items: { q: string; a: ReactNode }[]; plain?: boolean; rows?: boolean }) {
-  const [open, setOpen] = useState<number | null>(0);
+export function Faq({ items, plain = false, rows = false, startOpen = 0 }: { items: { q: string; a: ReactNode }[]; plain?: boolean; rows?: boolean; /** Which row starts open; null for none. */ startOpen?: number | null }) {
+  const [open, setOpen] = useState<number | null>(startOpen);
   const id = useId();
 
   function toggle(i: number) {

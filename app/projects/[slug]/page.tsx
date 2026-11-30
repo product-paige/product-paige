@@ -1,10 +1,10 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { liveProjects, projects, site, type Project } from "@/content";
+import { liveProjects, offers, projects, site, type Project } from "@/content";
 import { Faq } from "@/components/Faq";
 import { JsonLd } from "@/components/JsonLd";
 import { PageRails, SiteFooter, SiteHeader } from "@/components/SiteChrome";
-import { Button, Chip, Container, Reveal, sectionHeading, sideHeading } from "@/components/ui";
+import { Button, Chip, Container, Eyebrow, Reveal, sectionHeading } from "@/components/ui";
 
 type Params = { slug: string };
 
@@ -42,31 +42,39 @@ export default async function CaseStudyPage({ params }: { params: Promise<Params
   const p = liveProjects[index];
   const nextIndex = (index + 1) % liveProjects.length;
   const next = liveProjects[nextIndex];
-  const facts = [...p.highlights, ...p.specs];
+  // The key numbers sit in view under the description; the rest of the facts go in Scope.
+  const stats = [...p.highlights.slice(0, 2), ...p.specs];
+  const facts = p.highlights.slice(2);
+  // Problem, approach and outcome are short, so they show in full; only Scope is a dropdown
   const story = [
-    { q: "Problem", a: p.problem },
-    { q: "Approach", a: p.approach },
-    { q: "Outcome", a: p.outcome },
+    { label: "Problem", text: p.problem },
+    { label: "Approach", text: p.approach },
+    { label: "Outcome", text: p.outcome },
+  ];
+  const scope = [
     {
       q: "Scope",
-      // The key facts in a small two-column grid, then what the work covered as pills
       a: (
         <>
-          <dl className="grid grid-cols-2 gap-x-4 gap-y-3">
-            {facts.map((f) => (
-              <div key={f.label}>
-                <dt className="text-[13px] text-muted">{f.label}</dt>
-                <dd className="mt-0.5 text-[14px] leading-snug">{f.value}</dd>
-              </div>
-            ))}
-          </dl>
-          <ul className="mt-5 flex flex-wrap gap-2">
+          {facts.length > 0 && (
+            <dl className="grid grid-cols-2 gap-x-4 gap-y-3">
+              {facts.map((f) => (
+                <div key={f.label}>
+                  <dt className="small text-muted">{f.label}</dt>
+                  <dd className="copy mt-0.5 leading-snug">{f.value}</dd>
+                </div>
+              ))}
+            </dl>
+          )}
+          <ul className={`${facts.length ? "mt-5 " : ""}flex flex-wrap gap-2`}>
             {p.capabilities.map((c) => <li key={c}><Chip>{c}</Chip></li>)}
           </ul>
         </>
       ),
     },
   ];
+  // The offer this project shows (Refresh, Project), so the buttons open the form with it picked
+  const offer = offers.items.find((o) => p.shows && o.name.toLowerCase().includes(p.shows.toLowerCase()));
   const gallery = p.gallery ?? placeholderGallery;
 
   return (
@@ -78,22 +86,47 @@ export default async function CaseStudyPage({ params }: { params: Promise<Params
       <main>
         {/* No top rule: the sticky header above already draws one */}
         <section className="py-8 lg:py-12">
-          <Container className="grid gap-10 lg:grid-cols-[minmax(0,400px)_1fr] lg:gap-12">
+          <Container className="grid gap-10 lg:grid-cols-[minmax(0,440px)_1fr] lg:gap-12">
             {/* Pinned column */}
-            <Reveal className="lg:sticky lg:top-[92px] lg:self-start">
-              {/* The role as a pill in the ground's blue, then the name and the longer description */}
-              <Chip className="text-white [--color-chip:var(--color-accent)]">{p.role}</Chip>
-              <h1 className={`${sideHeading} mt-4`}>{p.client}</h1>
-              <p className="mt-3 leading-[1.5]">{p.summary}</p>
+            <Reveal className="lg:self-start">
+              {/* On phones, the first picture comes before the words */}
+              {gallery[0]?.src && (
+                // eslint-disable-next-line @next/next/no-img-element
+                <img src={gallery[0].src} alt={`${p.client}: ${gallery[0].caption}`} decoding="async" className="mb-8 block h-auto w-full rounded-ui lg:hidden" />
+              )}
+              {/* The role as a grey pill, the name, the one-line angle, then the longer description */}
+              <Chip>{p.role}</Chip>
+              <h1 className={`${sectionHeading} mt-4`}>{p.client}</h1>
+              <p className="lede mt-4 text-balance">{p.tagline}</p>
+              <p className="copy mt-3 text-muted">{p.summary}</p>
 
+              {/* The key numbers, always in view */}
+              <dl className="mt-6 grid grid-cols-2 border-t border-l border-line">
+                {stats.map((f) => (
+                  <div key={f.label} className="border-r border-b border-line p-3">
+                    <dt className="small text-muted">{f.label}</dt>
+                    <dd className="copy mt-1 leading-snug font-medium">{f.value}</dd>
+                  </div>
+                ))}
+              </dl>
 
-              <div className="mt-6">
-                <Faq items={story} />
+              {/* Problem, approach and outcome in full */}
+              <div className="mt-8 space-y-5">
+                {story.map((s) => (
+                  <div key={s.label}>
+                    <Eyebrow as="h2">{s.label}</Eyebrow>
+                    <p className="copy mt-2">{s.text}</p>
+                  </div>
+                ))}
               </div>
 
-              {/* Under the dropdowns: start a project (opens the contact drawer) and the live site */}
-              <div className="mt-16 flex flex-wrap gap-3">
-                <Button href={site.bookingUrl}>{projects.cta.label}</Button>
+              <div className="mt-6">
+                <Faq items={scope} startOpen={null} />
+              </div>
+
+              {/* Start a project (opens the contact drawer with this project's offer picked) and the live site */}
+              <div className="mt-8 flex flex-wrap gap-3">
+                <Button href={site.bookingUrl} interest={offer?.interest} accent>{projects.cta.label}</Button>
                 {p.liveUrl && <Button href={p.liveUrl}>View the live site</Button>}
               </div>
             </Reveal>
@@ -101,7 +134,7 @@ export default async function CaseStudyPage({ params }: { params: Promise<Params
             {/* Large panels */}
             <div className="grid gap-4 lg:gap-6">
               {gallery.map((g, i) => (
-                <Reveal key={g.caption} delay={i === 0 ? 120 : 0}>
+                <Reveal key={g.caption} delay={i === 0 ? 120 : 0} className={i === 0 && g.src ? "hidden lg:block" : ""}>
                   {/* A photo shows at its own shape, uncropped; an empty panel keeps the wide placeholder shape */}
                   <figure className={`relative overflow-hidden rounded-ui bg-scrap ${g.src ? "" : "aspect-[4/3] lg:aspect-[16/11]"}`}>
                     {g.src ? (
@@ -122,23 +155,41 @@ export default async function CaseStudyPage({ params }: { params: Promise<Params
           </Container>
         </section>
 
-        {/* Next project: one full-width row linking on, the name large with an arrow at the far right.
-            Left out while this is the only project with a page, so it doesn't link to itself. */}
-        {next.slug !== p.slug && (
-        <section className="border-t border-grid">
-          <a href={`/projects/${next.slug}`} className="group block transition-colors hover:bg-sheet">
-            <Container className="flex items-center justify-between gap-8 py-10 lg:py-14">
-              <div>
-                <p className="mono flex items-center gap-3"><i aria-hidden className="size-3 rounded-full bg-accent" />{projects.nextLabel}</p>
-                <p className={`${sectionHeading} mt-6 transition-colors group-hover:text-accent`}>{next.client}</p>
-              </div>
-              <svg aria-hidden viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="0.75" strokeLinecap="round" strokeLinejoin="round" className="size-10 shrink-0 text-muted transition duration-300 group-hover:translate-x-1 group-hover:text-accent lg:size-12">
-                <path d="M4 10h12M11 5l5 5-5 5" />
-              </svg>
-            </Container>
-          </a>
+        {/* A blue card to start one like it */}
+        <section className="pb-10 lg:pb-16">
+          <Container>
+            <Reveal>
+              <aside className="folded on-dark paper flex flex-wrap items-end justify-between gap-6 bg-accent p-6 text-white sm:p-8 lg:p-12">
+                <div>
+                  <p className="font-mono text-[11px] tracking-[0.12em] text-white/70 uppercase">{projects.closing.label}</p>
+                  <p className={`${sectionHeading} mt-4`}>{projects.closing.line}</p>
+                  {offer && <p className="lede mt-3 text-white/80">{projects.closing.offer(offer.name, offer.price)}</p>}
+                </div>
+                <Button href={site.bookingUrl} interest={offer?.interest} light>{projects.cta.label}</Button>
+              </aside>
+            </Reveal>
+          </Container>
         </section>
-        )}
+
+        {/* Somewhere to go next: the next project, or the scrapbook while this is the only one */}
+        {(() => {
+          const link = next.slug !== p.slug ? { label: projects.nextLabel, title: next.client, href: `/projects/${next.slug}` } : projects.moreLink;
+          return (
+            <section className="border-t border-grid">
+              <a href={link.href} className="group block transition-colors hover:bg-sheet">
+                <Container className="flex items-center justify-between gap-8 py-10 lg:py-14">
+                  <div>
+                    <p className="mono flex items-center gap-3"><i aria-hidden className="size-3 rounded-full bg-accent" />{link.label}</p>
+                    <p className={`${sectionHeading} mt-6 transition-colors group-hover:text-accent`}>{link.title}</p>
+                  </div>
+                  <svg aria-hidden viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="0.75" strokeLinecap="round" strokeLinejoin="round" className="size-10 shrink-0 text-muted transition duration-300 group-hover:translate-x-1 group-hover:text-accent lg:size-12">
+                    <path d="M4 10h12M11 5l5 5-5 5" />
+                  </svg>
+                </Container>
+              </a>
+            </section>
+          );
+        })()}
       </main>
       </div>
       <SiteFooter />
