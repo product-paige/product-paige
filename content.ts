@@ -77,20 +77,22 @@ export const nav = [
 export const hero = {
   // The headline, one phrase per line.
   // A word in {braces} is drawn selected, with a selection box and handles.
-  heading: ["Product, {design} & build", "for Shopify teams"],
+  heading: ["Product marketer & {UX designer},", "building on Shopify with AI"],
   lede:
     "A one-person Shopify studio for brands and the software teams behind them. I design, write and build what you’ve been picturing.",
-  // Under the intro: the main button (opens the contact form) and a text link to the services
-  cta: { label: "Let’s talk", link: { label: "See how I can help", href: "#capabilities" } },
+  // Under the intro: the main button (opens the contact form) and a second one down to the projects
+  cta: { label: "Start a project", link: { label: "See my work", href: "#projects" } },
   // Storefront screens shown in a row under the intro. Width and height are the files' own;
   // `tag` (optional) replaces the label in the caption under the screen; `hover` (optional)
   // is a second image, the same size, that fades in on hover, as on a real product card. `afterCart`
   // puts it after the cart (which is drawn in code), at the far right.
   shots: [
     { src: "/hero/swim-homepage.webp", label: "Homepage", tag: "Web & UX design", alt: "A swimwear homepage: the blue serif headline Cut for the sea, made for the season, over two beach photos with category links between them", width: 1364, height: 960 },
-    { src: "/hero/jewellery-banner-minimal.webp", afterCart: true, label: "Collection banner", tag: "Content & campaigns", alt: "A jewellery banner: a gold chain with a hand clasp draped over a clay vase on rust, with the headline Weakest link? Never and a Shop chains link", width: 1359, height: 1406 },
-    { src: "/hero/spf-product-card.webp", afterCart: true, hover: "/hero/spf-product-card-pool.webp", label: "Product card", tag: "Storytelling", alt: "A product card for The Daily SPF 50, a yellow sunscreen bottle on a grey background, with a star rating, a short description and an Add button with the price. On hover it switches to the bottle floating in a pool", width: 876, height: 1040 },
+    { src: "/hero/spf-product-card.webp", hover: "/hero/spf-product-card-pool.webp", label: "Product card", tag: "UI design", alt: "A product card for The Daily SPF 50, a yellow sunscreen bottle on a grey background, with a star rating, a short description and an Add button with the price. On hover it switches to the bottle floating in a pool", width: 876, height: 1040 },
   ] as { src: string; label: string; alt: string; width: number; height: number; tag?: string; hover?: string; afterCart?: boolean }[],
+  // The two screens drawn in code: their labels
+  cart: { tag: "Conversion" },
+  email: { tag: "Content & campaigns", from: "Your store", subject: "Gold on the rocks", preview: "14k recycled gold, all day, every day", image: "/hero/jewellery-banner.webp", button: "Shop earrings" },
 };
 
 export const about = {
@@ -127,9 +129,15 @@ export const services = {
   // One picture per service, in order
   images: [
     // UX design: a homepage in a browser window
-    { src: "/hero/swim-homepage.webp", width: 1364, height: 960, frame: "browser", url: "yourstore.com" },
+    { src: "/hero/swim-homepage.webp", width: 1364, height: 960, frame: "browser", url: "yourstore.com", hotspots: [
+      { x: 88, y: 20, text: "One headline that names the season, so shoppers know what’s new before they scroll." },
+      { x: 64, y: 56, text: "Five category links between the photos: every visitor has a next click without opening a menu." },
+    ] },
     // Messaging: a banner with its headline, before and after
-    { src: "/hero/jewellery-banner.webp", width: 1359, height: 1406, frame: "copy", before: "Premium handcrafted jewellery for every occasion", after: "Gold on the rocks" },
+    { src: "/hero/jewellery-banner.webp", width: 1359, height: 1406, frame: "copy", before: "Premium handcrafted jewellery for every occasion", after: "Gold on the rocks", hotspots: [
+      { x: 82, y: 20, text: "The photo does the describing, so the words are free to have some fun." },
+      { x: 78, y: 86, text: "Four playful words beat “premium handcrafted”: it sounds like this brand, not every jewellery store." },
+    ] },
     // Conversion: a product card with numbered notes on what to fix
     { src: "/hero/spf-product-card-pool.webp", width: 876, height: 1040, frame: "notes", notes: [
       { x: 0, y: 7, text: "Reviews up top, where people look first" },
@@ -137,7 +145,10 @@ export const services = {
       { x: 78, y: 100, text: "Price on the button, one tap to cart" },
     ] },
     // Campaigns: a launch email
-    { src: "/hero/jewellery-banner-minimal.webp", width: 1359, height: 1406, frame: "email", from: "Your store", subject: "New in: the gold edit", button: "Shop the edit" },
+    { src: "/hero/jewellery-banner-minimal.webp", width: 1359, height: 1406, frame: "email", from: "Your store", subject: "New in: the gold edit", button: "Shop the edit", hotspots: [
+      { x: 86, y: 9, text: "The subject says what’s new in a few words, so it stands out in a busy inbox." },
+      { x: 72, y: 93, text: "One button, one job: everything in the email points to the new edit." },
+    ] },
   ] as Shot[],
 };
 
@@ -151,6 +162,8 @@ export type Shot = {
   before?: string;
   after?: string;
   notes?: { x: number; y: number; text: string }[];
+  /** Blue dots on the picture, each with a note on why that part was designed that way (x / y in percent). */
+  hotspots?: { x: number; y: number; text: string }[];
   from?: string;
   subject?: string;
   button?: string;
@@ -287,7 +300,7 @@ export type Project = {
   shows?: string;
   image?: string;
   /** Large panels on the case study page. Without `src`, a panel shows its caption as a placeholder. */
-  gallery?: { src?: string; caption: string }[];
+  gallery?: { src?: string; caption: string; hotspots?: { x: number; y: number; text: string }[] }[];
   liveUrl?: string;
   /** Under the name on the case study page. */
   tagline: string;
@@ -309,7 +322,7 @@ export const projects = {
   // The link to the next one, at the bottom of a project page
   nextLabel: "Next project",
   // The button under a project's dropdowns; it opens the contact drawer
-  cta: { label: "Let’s talk" },
+  cta: { label: "Start a project" },
   // The blue card after a project's pictures. The second line names the offer the project shows, with its price.
   closing: { label: "Work with me", line: "Want a store built like this?", offer: (name: string, price: string) => `That’s a ${name}, ${price.charAt(0).toLowerCase()}${price.slice(1)}.` },
   // The row at the bottom while there's no other project page to link to
@@ -325,9 +338,16 @@ export const projects = {
       role: "Brand and build",
       image: "/projects/backspace-body.webp",
       gallery: [
-        { src: "/projects/backspace-body/conditioner.webp", caption: "Conditioner, one of 21 products" },
-        { src: "/projects/backspace-body/body-lotion.webp", caption: "Body lotion, refill-first like the whole range" },
-        { src: "/projects/backspace-body/shampoo.webp", caption: "Shampoo, fragrance-free, for the whole family" },
+        { src: "/projects/backspace-body/conditioner.webp", caption: "Conditioner, one of 21 products", hotspots: [
+          { x: 62, y: 18, text: "A pump rather than a flip cap: easier with wet hands, and made to be refilled." },
+          { x: 72, y: 47, text: "One label system for all 21 products: the name, then what it does, nothing else." },
+        ] },
+        { src: "/projects/backspace-body/body-lotion.webp", caption: "Body lotion, refill-first like the whole range", hotspots: [
+          { x: 62, y: 58, text: "Each product gets its own quiet colour, so the range reads as one family on a shelf." },
+        ] },
+        { src: "/projects/backspace-body/shampoo.webp", caption: "Shampoo, fragrance-free, for the whole family", hotspots: [
+          { x: 60, y: 82, text: "Litres and fluid ounces side by side, for shoppers on both sides of the border." },
+        ] },
       ],
       tagline: "A body care brand that doesn’t exist, built like it does",
       summary:

@@ -1,7 +1,7 @@
 import type { ReactNode } from "react";
 import { hero, site } from "@/content";
-import { CartMockup } from "./Mockups";
-import { Button, Chip, Container, SelectionHandles, selectionBlue } from "./ui";
+import { CartMockup, EmailMockup } from "./Mockups";
+import { Button, Container, SelectionHandles, selectionBlue } from "./ui";
 
 /**
  * A headline line with any {word} drawn selected, as in a design tool. On load a cursor drags a
@@ -38,16 +38,19 @@ export function Asterisk({ className = "", weight = 4 }: { className?: string; w
  */
 // The cart mockup's shape (width / height); it's drawn in HTML, so this is ours to pick.
 const cartRatio = 0.875;
+// The email mockup's shape, the same idea
+const emailRatio = 0.78;
 
-/** One storefront screen in its frame, with its label as a caption underneath, clear of the screen. */
+/** One storefront screen in its frame, with its label underneath after a small blue dot. */
 function Shot({ ratio, label, children }: { ratio: number; label: string; children: ReactNode }) {
   return (
-    <figure className="flex shrink-0 flex-col items-start gap-3 lg:w-full">
+    <figure className="flex min-w-0 shrink-0 flex-col items-start gap-3 lg:w-full">
       <div className="shot group relative h-[220px] overflow-hidden rounded-screen border border-line lg:h-auto lg:w-full" style={{ aspectRatio: `${ratio}` }}>
         {children}
       </div>
-      <figcaption>
-        <Chip className="text-[13px] text-white [--color-chip:var(--color-accent)]">{label}</Chip>
+      <figcaption className="small flex items-start gap-2 font-medium text-balance">
+        <i aria-hidden className="mt-[0.45em] size-2 shrink-0 rounded-full bg-accent" />
+        {label}
       </figcaption>
     </figure>
   );
@@ -55,7 +58,8 @@ function Shot({ ratio, label, children }: { ratio: number; label: string; childr
 
 export function EditorialHero() {
   // The screens in order: the images, the cart, then any image marked `afterCart`
-  const row = [...hero.shots.filter((x) => !x.afterCart), "cart" as const, ...hero.shots.filter((x) => x.afterCart)];
+  // ("email" is drawn in code too, if it goes back in the row)
+  const row: ((typeof hero.shots)[number] | "cart" | "email")[] = [...hero.shots.filter((x) => !x.afterCart), "cart", ...hero.shots.filter((x) => x.afterCart)];
   return (
     <section className="relative">
       <Container className="relative py-8 lg:py-14">
@@ -67,30 +71,36 @@ export function EditorialHero() {
         {/* Desktop: sized to the content width (the window less the gutter, frame and padding,
             212px) so the longer line, about 12.5em, always fits on one line with room to spare;
             capped at 82px. */}
-        <h1 className="relative z-1 serif text-[clamp(36px,6vw,80px)] leading-[1.02] tracking-[-0.04em] lg:text-[min(82px,calc((100vw-212px)/14.75))]">
+        <h1 className="relative z-1 serif text-[clamp(36px,6vw,72px)] leading-[1.02] tracking-[-0.04em] lg:text-[min(72px,calc((100vw-212px)/14.75))]">
           {hero.heading.map((l) => <span key={l} className="block">{selected(l)}</span>)}
         </h1>
 
-        {/* Intro, in Manrope regular, 19px on desktop */}
-        <p className="mt-6 max-w-2xl font-sans text-[17px] leading-[1.5] tracking-[-0.015em] text-balance lg:mt-8 lg:text-[19px]">{hero.lede}</p>
-        {/* The main button, which opens the contact form, and a text link down to the services */}
+        {/* Intro, in Manrope medium, 21px on desktop */}
+        <p className="mt-6 max-w-[46rem] font-sans text-[18px] font-medium leading-[1.45] tracking-[-0.02em] text-balance lg:mt-8 lg:text-[21px]">{hero.lede}</p>
+        {/* The main button, which opens the contact form, and a second one down to the projects */}
         <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-3 lg:mt-8">
           <Button href={site.bookingUrl} accent>{hero.cta.label}</Button>
-          <a href={hero.cta.link.href} className="link">{hero.cta.link.label}</a>
+          {/* A text link in the buttons' mono caps */}
+          <a href={hero.cta.link.href} className="link font-mono text-[12px] tracking-[0.06em] uppercase sm:text-[14px]">{hero.cta.link.label}</a>
         </div>
 
-        {/* Storefront screens: a row of framed shots, each with a dark label. On desktop it's a grid
-            whose columns are as wide as each screen's shape (width / height), so all four come out
-            the same height and the row fills the content width exactly. Phones scroll it sideways. */}
+        {/* Storefront screens: a row of three, still. On desktop it's a grid whose columns are as wide
+            as each screen's shape (width / height), so all three come out the same height and the row
+            fills the content width exactly. Phones scroll it sideways. */}
         <div
           className="relative z-1 -mx-4 mt-10 flex gap-3 overflow-x-auto px-4 pb-2 sm:-mx-6 sm:px-6 md:mx-0 md:px-0 lg:mt-14 lg:grid lg:gap-4 lg:overflow-visible lg:pb-0"
-          style={{ gridTemplateColumns: row.map((r) => `${(r === "cart" ? cartRatio : r.width / r.height).toFixed(3)}fr`).join(" ") }}
+          style={{ gridTemplateColumns: row.map((r) => `${(r === "cart" ? cartRatio : r === "email" ? emailRatio : r.width / r.height).toFixed(3)}fr`).join(" ") }}
         >
           {row.map((shot) =>
             shot === "cart" ? (
-              // A screen drawn in HTML: a cart on a phone
-              <Shot key="cart" ratio={cartRatio} label="Conversion">
+              // A screen drawn in HTML: a cart drawer
+              <Shot key="cart" ratio={cartRatio} label={hero.cart.tag}>
                 <CartMockup className="size-full" />
+              </Shot>
+            ) : shot === "email" ? (
+              // A screen drawn in HTML: a launch email in an inbox
+              <Shot key="email" ratio={emailRatio} label={hero.email.tag}>
+                <EmailMockup className="size-full" {...hero.email} />
               </Shot>
             ) : (
               <Shot key={shot.src} ratio={shot.width / shot.height} label={shot.tag ?? shot.label}>

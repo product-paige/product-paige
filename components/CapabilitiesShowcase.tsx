@@ -2,6 +2,7 @@
 
 import { approachPage, services, type Shot } from "@/content";
 import { useId, useState } from "react";
+import { Hotspot } from "./Hotspot";
 import { Chip, Eyebrow, Reveal } from "./ui";
 
 // A pixel icon for each service, drawn on a 16×16 grid in the title's colour: solid pixels for the
@@ -27,10 +28,12 @@ const shadow = "shadow-[0_24px_60px_rgb(26_26_26/0.28)]";
 function Mockup({ image }: { image: Shot }) {
   // eslint-disable-next-line @next/next/no-img-element
   const img = (className = "block w-full") => <img src={image.src} alt="" width={image.width} height={image.height} loading="lazy" decoding="async" className={className} />;
+  // Blue dots with a note on why each part was designed that way (x / y are percent of the frame)
+  const spots = image.hotspots?.map((h) => <Hotspot key={h.text} {...h} />);
 
   if (image.frame === "browser") {
     return (
-      <div className={`w-[80%] overflow-hidden rounded-screen bg-white ${shadow}`}>
+      <div className={`relative w-[80%] overflow-hidden rounded-screen bg-white ${shadow}`}>
         {/* The window's top bar: three dots and the address */}
         <div className="flex items-center gap-3 border-b border-line bg-sheet px-3 py-2">
           <span className="flex gap-1.5">{["#ff5f57", "#febc2e", "#28c840"].map((c) => <i key={c} className="size-2.5 rounded-full" style={{ background: c }} />)}</span>
@@ -38,13 +41,14 @@ function Mockup({ image }: { image: Shot }) {
           <span className="w-[42px]" />
         </div>
         {img()}
+        {spots}
       </div>
     );
   }
 
   if (image.frame === "copy") {
     return (
-      <div className={`flex w-[58%] flex-col overflow-hidden rounded-screen bg-white ${shadow}`}>
+      <div className={`relative flex w-[58%] flex-col overflow-hidden rounded-screen bg-white ${shadow}`}>
         {img("block aspect-[16/9] w-full object-cover")}
         <div className="flex flex-col gap-[2.4cqw] p-[3.4cqw]">
           <div>
@@ -56,6 +60,7 @@ function Mockup({ image }: { image: Shot }) {
             <p className="serif mt-[0.8cqw] text-[4.4cqw] leading-[1.05] tracking-[-0.03em]">{image.after}</p>
           </div>
         </div>
+        {spots}
       </div>
     );
   }
@@ -86,7 +91,7 @@ function Mockup({ image }: { image: Shot }) {
 
   if (image.frame === "email") {
     return (
-      <div className={`flex w-[54%] flex-col overflow-hidden rounded-screen bg-white ${shadow}`}>
+      <div className={`relative flex w-[54%] flex-col overflow-hidden rounded-screen bg-white ${shadow}`}>
         {/* The inbox header: who it's from and the subject */}
         <div className="flex flex-col gap-[0.6cqw] border-b border-line px-[3cqw] py-[2.4cqw]">
           <p className="flex items-center gap-[1.2cqw] text-[2cqw] text-ink/60">
@@ -98,6 +103,7 @@ function Mockup({ image }: { image: Shot }) {
         <div className="flex justify-center p-[2.6cqw]">
           <span className="mono rounded-full bg-ink px-[3cqw] py-[1.2cqw] text-[1.7cqw] text-white">{image.button}</span>
         </div>
+        {spots}
       </div>
     );
   }
@@ -172,7 +178,7 @@ export function CapabilitiesShowcase() {
           {/* Behind the pictures: a fine square grid, like the ground at the page's edges */}
           <div aria-hidden className="absolute inset-0 bg-sheet bg-[size:24px_24px] bg-[position:-1px_-1px] [background-image:linear-gradient(var(--color-grid)_1px,transparent_1px),linear-gradient(90deg,var(--color-grid)_1px,transparent_1px)] opacity-60" />
           {services.images.map((image, i) => (
-            <div key={image.src} aria-hidden={i !== active} className={`absolute inset-0 grid place-items-center transition-[opacity,scale] duration-[1200ms] ease-in-out ${i === active ? "scale-100 opacity-100" : "scale-[0.97] opacity-0"}`}>
+            <div key={image.src} aria-hidden={i !== active} inert={i !== active} className={`absolute inset-0 grid place-items-center transition-[opacity,scale] duration-[1200ms] ease-in-out ${i === active ? "scale-100 opacity-100" : "pointer-events-none scale-[0.97] opacity-0"}`}>
               <Mockup image={image} />
             </div>
           ))}

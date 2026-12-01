@@ -8,7 +8,7 @@
  * shipping, an add-on that closes the gap, the total on the checkout button and a trust line.
  * Matches the Cart / Phone component in Figma (1cqw there is 4.2px).
  */
-export function CartMockup({ className = "" }: { className?: string }) {
+export function CartMockup({ className = "", note }: { className?: string; note?: string }) {
   const items = [
     { name: "Daily body oil", size: "100 ml", price: "$38", tone: "#c9826b" },
     { name: "Refill pouch", size: "250 ml", price: "$24", tone: "#8fa58b" },
@@ -20,9 +20,9 @@ export function CartMockup({ className = "" }: { className?: string }) {
   );
   return (
     <div aria-hidden className={`@container relative overflow-hidden bg-butter font-sans ${className}`}>
-      <div className="absolute top-[6.7cqw] -bottom-[40cqw] left-[17.9cqw] w-[64.3cqw] overflow-hidden rounded-[8.6cqw] border-[1.9cqw] border-ink bg-white px-[1.9cqw] pt-[3.3cqw] shadow-[0_3cqw_8cqw_rgb(26_26_26/0.14)]">
-        <div className="mx-auto h-[2.9cqw] w-[16.7cqw] rounded-full bg-ink" />
-        <div className="flex flex-col gap-[2.1cqw] px-[3.3cqw] pt-[2.6cqw] leading-[1.2] text-ink">
+      {/* The cart drawer, cropped: scaled up 1.25x from its top left so the type is readable at this size */}
+      <div className="absolute top-[6cqw] left-[9.8cqw] w-[64.3cqw] origin-top-left scale-[1.25] overflow-hidden rounded-[2.4cqw] border border-line bg-white px-[1.9cqw] pb-[2cqw] shadow-[0_3cqw_8cqw_rgb(26_26_26/0.14)]">
+        <div className="flex flex-col gap-[2.1cqw] px-[3.3cqw] pt-[3.3cqw] leading-[1.2] text-ink">
           <div className="flex items-baseline justify-between">
             <span className="text-[4cqw] font-medium tracking-[-0.03em]">Your cart</span>
             <span className="text-[2.6cqw] opacity-60">2 items</span>
@@ -70,6 +70,32 @@ export function CartMockup({ className = "" }: { className?: string }) {
           <span className="text-center text-[2.1cqw] opacity-60">Free returns · Secure checkout</span>
         </div>
       </div>
+      {/* A yellow sticky note pinned on it, pointing out the nudge */}
+      {note && (
+        <span className="absolute right-[3cqw] bottom-[2cqw] w-[46cqw] rotate-[-3deg] bg-[#ffe36e] p-[3cqw] text-[4.2cqw] leading-[1.25] font-medium text-ink shadow-[0_2cqw_5cqw_rgb(26_26_26/0.18)]">
+          {note}
+        </span>
+      )}
+    </div>
+  );
+}
+
+/**
+ * A launch email in an inbox, drawn in HTML: who it's from, the subject and preview line, the
+ * hero image, which carries the headline and link. Sized in cqw like the cart, so it scales with its box.
+ */
+export function EmailMockup({ className = "", from, subject, preview, image }: { className?: string; from: string; subject: string; preview: string; image: string; button?: string }) {
+  return (
+    <div aria-hidden className={`@container relative flex flex-col overflow-hidden bg-white font-sans text-ink ${className}`}>
+      <div className="flex flex-col gap-[1.5cqw] border-b border-line px-[6cqw] py-[5cqw]">
+        <span className="flex items-center gap-[2.4cqw] text-[4.4cqw] opacity-60">
+          <i className="size-[4.4cqw] rounded-full bg-accent" />{from}
+        </span>
+        <span className="text-[5.6cqw] font-medium tracking-[-0.02em]">{subject}</span>
+        <span className="truncate text-[4.2cqw] opacity-60">{preview}</span>
+      </div>
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img src={image} alt="" decoding="async" loading="lazy" className="block min-h-0 w-full flex-1 object-cover object-bottom" />
     </div>
   );
 }

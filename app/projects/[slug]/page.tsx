@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { liveProjects, offers, projects, site, type Project } from "@/content";
 import { Faq } from "@/components/Faq";
+import { Hotspot } from "@/components/Hotspot";
 import { JsonLd } from "@/components/JsonLd";
 import { PageRails, SiteFooter, SiteHeader } from "@/components/SiteChrome";
 import { Button, Chip, Container, Eyebrow, Reveal, sectionHeading } from "@/components/ui";
@@ -136,13 +137,15 @@ export default async function CaseStudyPage({ params }: { params: Promise<Params
               {gallery.map((g, i) => (
                 <Reveal key={g.caption} delay={i === 0 ? 120 : 0} className={i === 0 && g.src ? "hidden lg:block" : ""}>
                   {/* A photo shows at its own shape, uncropped; an empty panel keeps the wide placeholder shape */}
-                  <figure className={`relative overflow-hidden rounded-ui bg-scrap ${g.src ? "" : "aspect-[4/3] lg:aspect-[16/11]"}`}>
+                  <figure className={`@container relative overflow-hidden rounded-ui bg-scrap ${g.src ? "" : "aspect-[4/3] lg:aspect-[16/11]"}`}>
                     {g.src ? (
                       // eslint-disable-next-line @next/next/no-img-element
                       <img src={g.src} alt={`${p.client}: ${g.caption}`} loading={i === 0 ? "eager" : "lazy"} decoding="async" className="block h-auto w-full" />
                     ) : (
                       <span className="grid size-full place-items-center serif text-[28px] text-muted">{g.caption}</span>
                     )}
+                    {/* Blue dots with a note on why each part was designed that way */}
+                    {g.src && g.hotspots?.map((h) => <Hotspot key={h.text} {...h} />)}
                     {g.src && (
                       <figcaption className="absolute bottom-3 left-3">
                         <Chip className="bg-paper">{g.caption}</Chip>
