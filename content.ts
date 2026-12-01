@@ -79,9 +79,9 @@ export const hero = {
   // A word in {braces} is drawn selected, with a selection box and handles.
   heading: ["Product, {design} & build", "for Shopify teams"],
   lede:
-    "13 years on Shopify. I fix, rewrite and rebuild stores and ecommerce software sites for small teams who want one person, not an agency.",
+    "A one-person Shopify studio for brands and the software teams behind them. I design, write and build what you’ve been picturing.",
   // Under the intro: the main button (opens the contact form) and a text link to the services
-  cta: { label: "Let’s talk", link: { label: "See what I do", href: "#capabilities" } },
+  cta: { label: "Let’s talk", link: { label: "See how I can help", href: "#capabilities" } },
   // Storefront screens shown in a row under the intro. Width and height are the files' own;
   // `tag` (optional) replaces the label in the caption under the screen; `hover` (optional)
   // is a second image, the same size, that fades in on hover, as on a real product card. `afterCart`
@@ -99,7 +99,7 @@ export const about = {
   heading: "Hi, I’m Paige, a founder turned Shopify designer",
   // Paragraphs under the heading, then a line for recruiters with the email
   body: [
-    "I’ve bootstrapped two brands of my own, so I know what it’s like to be the founder, the designer and the customer support. I’m also the person who notices your checkout button says “Submit.”",
+    "I’ve spent 13 years on Shopify and bootstrapped two brands of my own, so I know what it’s like to be the founder, the designer and the customer support. I’m also the person who notices your checkout button says “Submit.”",
     "Now I help small Shopify brands and ecommerce software teams fix the stuff that quietly costs them sales.",
   ],
   // A callout under the paragraphs, for recruiters
