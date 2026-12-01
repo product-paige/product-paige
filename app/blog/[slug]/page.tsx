@@ -1,3 +1,4 @@
+import { PromptBlock } from "@/components/PromptBlock";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { blog, livePosts, samplePostBody, site, type PostBlock } from "@/content";
@@ -59,6 +60,8 @@ function Block({ b, i }: { b: PostBlock; i: number }) {
           ))}
         </ul>
       );
+    case "prompt":
+      return <PromptBlock label={b.label} text={b.text} />;
     case "image":
       return (
         <figure className="py-2">

@@ -236,6 +236,8 @@ export type PostBlock =
   // A short tip in the selected-box callout, with a mono label in front
   | { type: "callout"; label: string; text: string }
   | { type: "list"; items: string[] }
+  // A prompt or command to copy, with a Copy button
+  | { type: "prompt"; label: string; text: string }
   | { type: "image"; src?: string; caption: string };
 
 export type Post = {
