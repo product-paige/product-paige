@@ -48,7 +48,7 @@ function Shot({ ratio, label, children }: { ratio: number; label: string; childr
       <div className="shot group relative h-[220px] overflow-hidden rounded-screen border border-line lg:h-auto lg:w-full" style={{ aspectRatio: `${ratio}` }}>
         {children}
       </div>
-      <figcaption className="small flex items-start gap-2 font-medium text-balance">
+      <figcaption className="small flex items-start gap-2 font-medium tracking-[-0.02em] text-balance">
         <i aria-hidden className="mt-[0.45em] size-2 shrink-0 rounded-full bg-accent" />
         {label}
       </figcaption>
