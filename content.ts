@@ -98,14 +98,12 @@ export const hero = {
 export const about = {
   // The small mono label above the heading
   eyebrow: "Based in Kitchener, Ontario",
-  heading: "Hi, I’m Paige, a founder turned Shopify designer",
-  // Paragraphs under the heading, then a line for recruiters with the email
+  heading: "Hi, I’m Paige, a founder turned creative\u00a0partner",
+  // Paragraphs under the heading
   body: [
-    "I’ve spent 13 years on Shopify and bootstrapped two brands of my own, so I know what it’s like to be the founder, the designer and the customer support. I’m also the person who notices your checkout button says “Submit.”",
-    "Now I help small Shopify brands and ecommerce software teams fix the stuff that quietly costs them sales.",
+    "Product Paige is my one-person studio. In 13 years on Shopify I’ve launched two brands of my own and been the first marketer at two companies, so I know what running a store actually takes.",
+    "I can tell you why a page isn’t selling, then open Shopify, Claude or Figma and fix it myself. And I still care most about the small stuff, like a checkout button that says “Submit.”",
   ],
-  // A callout under the paragraphs, for recruiters
-  hiring: { label: "Hiring?", text: "I’m open to the right full-time role. Say hi at" },
   // Tool logos stuck to the photo panel.
   tools: [
     { name: "Shopify", logo: "/logos/shopify-glyph.svg", file: "shopify.app" },
@@ -116,7 +114,7 @@ export const about = {
   photoFile: "paige.jpg",
   // On the mat, bottom right: the files on it can be dragged around
   dragHint: "Move things around",
-  folder: "case studies",
+  folder: "projects",
 };
 
 // The rows under this heading are the approach phases (approachPage.phases).

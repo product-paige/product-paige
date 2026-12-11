@@ -34,11 +34,29 @@ export async function generateMetadata({ params }: { params: Promise<Params> }):
 // A section heading's anchor, from its text ("What to do next" → "what-to-do-next").
 const headingId = (text: string) => text.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
 
+/** Post text with [words](/link) turned into links: underlined, in the accent on hover. Links off the site open in a new tab. */
+function Linked({ text }: { text: string }) {
+  return (
+    <>
+      {text.split(/(\[[^\]]+\]\([^)]+\))/g).map((part, i) => {
+        const m = part.match(/^\[([^\]]+)\]\(([^)]+)\)$/);
+        if (!m) return part;
+        const external = /^https?:/.test(m[2]);
+        return (
+          <a key={i} href={m[2]} className="underline decoration-current/35 underline-offset-[3px] transition-colors hover:text-accent hover:decoration-accent" {...(external && { target: "_blank", rel: "noopener noreferrer" })}>
+            {m[1]}
+          </a>
+        );
+      })}
+    </>
+  );
+}
+
 /** One block of a post's body, in the reading column. */
 function Block({ b, i }: { b: PostBlock; i: number }) {
   switch (b.type) {
     case "p":
-      return <p>{b.text}</p>;
+      return <p><Linked text={b.text} /></p>;
     case "h2":
       return <h2 id={headingId(b.text)} className="serif scroll-mt-24 pt-4 text-[clamp(22px,2.2vw,31px)] leading-[1.1] tracking-[-0.04em]">{b.text}</h2>;
     case "quote":
@@ -48,14 +66,14 @@ function Block({ b, i }: { b: PostBlock; i: number }) {
         </blockquote>
       );
     case "callout":
-      return <Callout label={b.label} className="max-w-xl">{b.text}</Callout>;
+      return <Callout label={b.label} className="max-w-xl"><Linked text={b.text} /></Callout>;
     case "list":
       return (
         <ul className="space-y-2.5">
           {b.items.map((item, j) => (
             <li key={item} className="flex items-start gap-2.5">
               <ScribbleBullet variant={i + j} className="mt-1 text-accent" />
-              {item}
+              <span><Linked text={item} /></span>
             </li>
           ))}
         </ul>

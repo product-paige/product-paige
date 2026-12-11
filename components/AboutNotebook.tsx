@@ -6,14 +6,14 @@ import { Illo, SelectionHandles } from "./ui";
 
 // Where each tool's file sits on the page.
 // Shopify and Claude down the left, Figma on the right, around the photo
-const toolSpots = ["top-[12%] left-[2%]", "top-[48%] right-[2%]", "top-[48%] left-[2%]"];
+const toolSpots = ["top-[12%] left-[2%]", "top-[38%] right-[2%]", "top-[38%] left-[2%]"];
 
 /** An item on the page with a file name under it, like an icon on a desktop. */
 function File({ name, className = "", light = false, children }: { name: string; className?: string; light?: boolean; children: ReactNode }) {
   return (
     <span data-drag className={`absolute flex flex-col items-center gap-1.5 ${className}`}>
       {children}
-      <span className={`text-[11px] leading-tight lg:text-[13px] ${light ? "text-white" : ""}`}>{name}</span>
+      <span className={`text-[10px] leading-tight sm:text-[11px] lg:text-[13px] ${light ? "text-white" : ""}`}>{name}</span>
     </span>
   );
 }
@@ -79,7 +79,7 @@ export function AboutNotebook({ onMat = false }: { onMat?: boolean }) {
     // large in the middle, the files around it.
     <div ref={board} className="relative aspect-square w-full lg:aspect-auto lg:h-full">
       {/* The photo, as an image file */}
-      <File name={about.photoFile} light={onMat} className="top-[6%] left-[20%] w-[60%]">
+      <File name={about.photoFile} light={onMat} className="top-[6%] left-[24%] w-[52%] sm:left-[20%] sm:w-[60%]">
         <span className="block w-full bg-white p-1.5 shadow-[0_1px_0_rgb(0_0_0/0.08),0_6px_16px_rgb(26_26_26/0.1)]">
           <span className="photo-grain block aspect-[4/5]">
             {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -89,20 +89,20 @@ export function AboutNotebook({ onMat = false }: { onMat?: boolean }) {
       </File>
 
       {/* A folder that goes to the projects */}
-      <a href="#projects" data-drag draggable={false} className="group absolute top-[8%] right-[1%] flex w-[14%] flex-col items-center gap-1.5">
+      <a href="#projects" data-drag draggable={false} className="group absolute top-[10%] right-[2%] flex w-[13%] flex-col items-center gap-1.5">
         <svg viewBox="0 0 64 50" className="w-full transition-transform duration-300 group-hover:-translate-y-0.5" aria-hidden>
           <path d="M3 8a4 4 0 0 1 4-4h16l5 5h29a4 4 0 0 1 4 4v3H3z" fill="#5fa8ec" />
           <rect x="3" y="12" width="58" height="35" rx="4" fill="#8ec8f7" />
         </svg>
-        <span className="rounded-[3px] px-1.5 text-[11px] whitespace-nowrap leading-tight lg:text-[13px]" style={{ background: "#cfe1fb" }}>{about.folder}</span>
+        <span className="text-[10px] whitespace-nowrap leading-tight text-white underline decoration-white/0 underline-offset-2 transition-colors group-hover:decoration-white sm:text-[11px] lg:text-[13px]">{about.folder}</span>
       </a>
 
       {/* The tools, as app files */}
       {about.tools.map((t, i) => (
         <File key={t.name} name={t.file} light={onMat} className={toolSpots[i % toolSpots.length]}>
-          <span className="grid size-12 place-items-center rounded-[10px] bg-white shadow-[0_1px_0_rgb(0_0_0/0.06),0_6px_14px_rgb(26_26_26/0.1)] lg:size-16">
+          <span className="grid size-10 place-items-center rounded-[9px] bg-white sm:size-12 sm:rounded-[10px] shadow-[0_1px_0_rgb(0_0_0/0.06),0_6px_14px_rgb(26_26_26/0.1)] lg:size-16">
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={t.logo} alt={t.name} draggable={false} width={32} height={32} loading="lazy" className="size-6 lg:size-8" />
+            <img src={t.logo} alt={t.name} draggable={false} width={32} height={32} loading="lazy" className="size-5 sm:size-6 lg:size-8" />
           </span>
         </File>
       ))}
@@ -113,16 +113,6 @@ export function AboutNotebook({ onMat = false }: { onMat?: boolean }) {
         <Illo art={art.parcel} className="w-full" />
       </span>
 
-      {/* For recruiters: a yellow sticky note, low on the right, tilted a little */}
-      <span data-drag className="absolute right-[3%] bottom-[12%] block w-[46%] max-w-56 rotate-[4deg] bg-[#ffe36e] p-3 sm:w-[34%] text-ink shadow-[0_1px_0_rgb(0_0_0/0.08),0_10px_20px_rgb(26_26_26/0.22)] lg:p-4">
-        <span className="mono block text-[11px] lg:text-[12px]">{about.hiring.label}</span>
-        <span className="mt-1.5 block text-[12px] leading-snug lg:text-[14px]">{about.hiring.text} <a href={`mailto:${site.email}`} draggable={false} className="break-all underline decoration-ink/40 underline-offset-2 hover:decoration-ink">{site.email}</a></span>
-      </span>
-
-      {/* The cursor, pointing at the sticky note */}
-      <svg aria-hidden viewBox="0 0 24 24" className="absolute top-[86%] left-[59%] w-[4.5%] min-w-5 drop-shadow-[0_2px_2px_rgb(0_0_0/0.2)]">
-        <path d="M4 2l15 10.5-6.6 1.2 3.8 7.3-2.9 1.5-3.8-7.3L4 20z" fill="#fff" stroke="#111" strokeWidth="1.4" strokeLinejoin="round" />
-      </svg>
     </div>
   );
 }

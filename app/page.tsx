@@ -70,12 +70,12 @@ export default function Home() {
         <section id="about" className="overflow-x-clip border-t border-grid">
           <div className="md:mx-6 lg:mx-10 lg:grid lg:grid-cols-2">
             {/* Left: the heading and copy, centred against the mat */}
-            <div className="flex flex-col px-4 py-12 sm:px-6 lg:justify-center lg:py-16 lg:pr-12 lg:pl-10">
+            <div className="flex flex-col px-4 py-12 sm:px-6 lg:justify-between lg:py-16 lg:pr-12 lg:pl-10">
               <Reveal>
                 <Eyebrow>{about.eyebrow}</Eyebrow>
                 <h2 className={sectionHeading}><Rich text={about.heading} /></h2>
               </Reveal>
-              <Reveal delay={60} className="mt-5 max-w-2xl space-y-4">
+              <Reveal delay={60} className="mt-8 max-w-2xl space-y-4 lg:mt-10">
                 {about.body.map((para) => <p key={para} className="lede">{para}</p>)}
               </Reveal>
               {/* Who I work with (AudienceList) is off the page for now */}
@@ -88,7 +88,7 @@ export default function Home() {
                 <AboutNotebook onMat />
               </div>
               {/* A hint that the files can be moved */}
-              <p aria-hidden className="mono pointer-events-none absolute right-8 bottom-8 text-white/70 lg:right-12 lg:bottom-9">{about.dragHint}</p>
+              <p aria-hidden className="mono pointer-events-none absolute right-8 bottom-8 hidden text-white/70 sm:block lg:right-12 lg:bottom-9">{about.dragHint}</p>
             </Reveal>
           </div>
         </section>

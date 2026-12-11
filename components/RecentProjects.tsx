@@ -5,38 +5,30 @@ import { useEffect, useRef, useState, type ReactNode } from "react";
 import { Cover } from "./Cover";
 import { Chip, Container, Eyebrow, Reveal, itemTitle } from "./ui";
 
-// A colour block behind each project's browser window, in turn: warm paper, off-black, the blue
-const grounds = [
-  { tile: "bg-[#e9e3d6]", frame: "border-ink/10 bg-paper" },
-  { tile: "bg-dark", frame: "border-white/15 bg-[#2a2a28]" },
-  { tile: "bg-accent", frame: "border-white/20 bg-paper" },
-];
+// A colour block for each card in turn, behind a project that has no cover yet: warm paper, off-black, the blue
+const grounds = ["bg-[#e9e3d6] text-ink", "bg-dark text-white", "bg-accent text-white"];
 
-/** A small browser window holding the project's cover (or its name on a paper page, until it has one). It lifts on hover. */
-function BrowserWindow({ p, frame }: { p: Project; frame: string }) {
+/**
+ * The card's picture, filling the whole card: the project's cover, zooming in a touch on hover.
+ * Until it has one: a soft wireframe of a page in progress on the card's colour, with the name over it.
+ */
+function CardFill({ p }: { p: Project }) {
+  if (p.image) {
+    return <Cover p={p} className="absolute inset-0 size-full transition-transform duration-700 group-hover:scale-[1.03]" />;
+  }
   return (
-    <span className={`block w-[74%] overflow-hidden rounded-screen border shadow-[0_18px_40px_rgb(0_0_0/0.18)] transition-transform duration-500 group-hover:-translate-y-1.5 ${frame}`}>
-      <span className="flex gap-1 px-2.5 py-2">
-        {[0, 1, 2].map((n) => <i key={n} className="size-1.5 rounded-full bg-current opacity-25" />)}
-      </span>
-      {p.image ? (
-        <Cover p={p} className="aspect-[16/10] w-full" />
-      ) : (
-        // Until it has a cover: a wireframe of a page in progress (nav, hero, two cards), softly blurred, with the name over it
-        <span className="relative block aspect-[16/10] w-full overflow-hidden bg-paper text-ink">
-          <span aria-hidden className="absolute inset-0 flex flex-col gap-[6%] p-[6%] opacity-70 blur-[1.5px]">
-            <span className="flex items-center justify-between"><i className="h-[6px] w-1/5 rounded-full bg-ink/15" /><i className="h-[6px] w-1/3 rounded-full bg-ink/10" /></span>
-            <span className="grid flex-1 grid-cols-[1.4fr_1fr] gap-[5%]">
-              <span className="flex flex-col justify-center gap-2"><i className="h-[10px] w-11/12 rounded-full bg-ink/15" /><i className="h-[10px] w-2/3 rounded-full bg-ink/15" /><i className="mt-2 h-[6px] w-1/2 rounded-full bg-ink/10" /><i className="mt-2 h-[14px] w-1/4 rounded-[3px] bg-accent/40" /></span>
-              <i className="block rounded-[3px] bg-scrap" />
-            </span>
-            <span className="grid grid-cols-3 gap-[4%]">{[0, 1, 2].map((n) => <i key={n} className="block aspect-[5/3] rounded-[3px] bg-ink/[0.06]" />)}</span>
-          </span>
-          <span className="absolute inset-0 grid place-items-center bg-paper/40">
-            <span className="serif text-[clamp(20px,2vw,28px)] tracking-[-0.03em]">{p.client}</span>
-          </span>
+    <span className="absolute inset-0 block">
+      <span aria-hidden className="absolute inset-0 flex flex-col gap-[6%] p-[8%] opacity-50 blur-[1.5px]">
+        <span className="flex items-center justify-between"><i className="h-[6px] w-1/5 rounded-full bg-current opacity-30" /><i className="h-[6px] w-1/3 rounded-full bg-current opacity-20" /></span>
+        <span className="grid flex-1 grid-cols-[1.4fr_1fr] gap-[5%]">
+          <span className="flex flex-col justify-center gap-2"><i className="h-[12px] w-11/12 rounded-full bg-current opacity-30" /><i className="h-[12px] w-2/3 rounded-full bg-current opacity-30" /><i className="mt-2 h-[7px] w-1/2 rounded-full bg-current opacity-20" /><i className="mt-2 h-[16px] w-1/4 rounded-[3px] bg-current opacity-40" /></span>
+          <i className="block rounded-[4px] bg-current opacity-15" />
         </span>
-      )}
+        <span className="grid grid-cols-3 gap-[4%]">{[0, 1, 2].map((n) => <i key={n} className="block aspect-[5/3] rounded-[4px] bg-current opacity-10" />)}</span>
+      </span>
+      <span className="absolute inset-0 grid place-items-center">
+        <span className="serif text-[clamp(22px,2.4vw,34px)] tracking-[-0.03em]">{p.client}</span>
+      </span>
     </span>
   );
 }
@@ -133,8 +125,8 @@ export function RecentProjects({ className = "" }: { className?: string }) {
           {projects.items.map((p, i) => (
             <li key={p.slug} className="w-[88%] shrink-0 snap-start md:w-[calc(50%-20px)]">
               <Card p={p}>
-                <span className={`relative grid aspect-[4/3] place-items-center overflow-hidden ${grounds[i % grounds.length].tile}`}>
-                  <BrowserWindow p={p} frame={grounds[i % grounds.length].frame} />
+                <span className={`relative block aspect-[4/3] overflow-hidden ${grounds[i % grounds.length]}`}>
+                  <CardFill p={p} />
                   {p.comingSoon ? <Chip className="absolute top-3 right-3 bg-paper text-ink">{projects.comingSoonLabel}</Chip> : <PhoneMockup p={p} />}
                 </span>
                 <span className="mt-4 flex flex-wrap items-center justify-between gap-x-8 gap-y-1">
