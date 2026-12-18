@@ -36,22 +36,44 @@ function Select({ id, name, options, required, value, onChange }: { id: string; 
   );
 }
 
+/** A row of tappable chips that work as radio buttons. `value`/`onChange` make it controlled. */
+function Chips({ name, options, value, onChange, required, label: legend }: { name: string; options: { value: string; text: string }[]; value: string; onChange: (v: string) => void; required?: boolean; label: string }) {
+  return (
+    <fieldset className="sm:col-span-2">
+      <legend className={label}>{legend}</legend>
+      <div className="flex flex-wrap gap-2">
+        {options.map((o) => (
+          <label key={o.value} className={`cursor-pointer rounded-ui border px-3.5 py-2 text-[15px] transition-colors has-focus-visible:outline-2 has-focus-visible:outline-accent ${value === o.value ? "border-accent bg-accent text-white" : "border-line bg-white hover:border-ink"}`}>
+            <input type="radio" name={name} value={o.value} required={required} checked={value === o.value} onChange={() => onChange(o.value)} className="sr-only" />
+            {o.text}
+          </label>
+        ))}
+      </div>
+    </fieldset>
+  );
+}
+
 /**
- * The contact form. "Which describes you?" comes first and decides the rest: people hiring skip
- * the website, offer and deadline; team size shows for brands and software teams, monthly sales for
- * brands. The open box's label follows the offer picked. `presetInterest` (from an offer's button)
- * starts the "Interested in" field on that offer.
+ * The contact form, short on purpose. The offer comes first, as chips (picked already when they
+ * arrive from an offer's button: `presetInterest`), then name, email, website and the message, whose
+ * label follows the offer. Everything else is optional: timeline, team size, monthly sales and files
+ * sit folded under "Add more detail", and "Which describes you?" comes last. People hiring skip the
+ * offer, website and the extras.
  *
  * Posts to `endpoint` (the site's /api/contact, which emails it through Resend) when one is set.
  * Without one, it opens the visitor's email app with the message filled in.
  */
 export function ContactForm({ endpoint, email, presetInterest = "" }: { endpoint: string; email: string; presetInterest?: string }) {
   const [status, setStatus] = useState<Status>("idle");
-  const [role, setRole] = useState<Role | "">("");
+  const [role, setRole] = useState("");
   const [interest, setInterest] = useState(presetInterest);
+  const [deadline, setDeadline] = useState("");
   const [tooBig, setTooBig] = useState(false);
-  const hiring = role === "hiring";
+  const hiring = role === contact.roles.hiring;
+  const roleKey = (Object.entries(contact.roles) as [Role, string][]).find(([, t]) => t === role)?.[0];
   const messageLabel = hiring ? contact.messageLabels.hiring : interest.startsWith("Ask Paige") ? contact.messageLabels.ask : contact.messageLabels.other;
+  // "Ask Paige, $300 call" shows as "Ask Paige · $300 call"
+  const offerChips = contact.interests.map((v) => ({ value: v, text: v.replace(", ", " · ") }));
 
   async function onSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
@@ -64,7 +86,7 @@ export function ContactForm({ endpoint, email, presetInterest = "" }: { endpoint
         get("message"),
         "",
         get("name"),
-        ...(["role", "company", "website", "interest", "deadline", "team", "sales"] as const).map((k) => (get(k) ? `${k}: ${get(k)}` : "")),
+        ...(["role", "website", "interest", "deadline", "team", "sales"] as const).map((k) => (get(k) ? `${k}: ${get(k)}` : "")),
         get("email"),
       ].filter((line, i) => i < 2 || line).join("\n");
       window.location.href = `mailto:${email}?subject=${encodeURIComponent(`Intro from ${get("name")}`)}&body=${encodeURIComponent(body)}`;
@@ -98,70 +120,64 @@ export function ContactForm({ endpoint, email, presetInterest = "" }: { endpoint
         <input id="cf-nickname" name="nickname" tabIndex={-1} autoComplete="off" />
       </div>
 
-      {/* First, which describes them: decides the rest of the form */}
-      <fieldset className="sm:col-span-2">
-        <legend className={label}>{contact.roleLabel}</legend>
-        <div className="flex flex-wrap gap-2">
-          {(Object.entries(contact.roles) as [Role, string][]).map(([key, text]) => (
-            <label key={key} className={`cursor-pointer rounded-ui border px-3.5 py-2 text-[15px] transition-colors has-focus-visible:outline-2 has-focus-visible:outline-accent ${role === key ? "border-accent bg-accent text-white" : "border-line bg-white hover:border-ink"}`}>
-              <input type="radio" name="role" value={text} required checked={role === key} onChange={() => setRole(key)} className="sr-only" />
-              {text}
-            </label>
-          ))}
-        </div>
-      </fieldset>
+      {/* First, the offer they're after */}
+      {!hiring && <Chips name="interest" label={contact.interestLabel} options={offerChips} value={interest} onChange={setInterest} />}
 
       <Field id="cf-name" text="Name"><input id="cf-name" name="name" required autoComplete="name" className={field} /></Field>
       <Field id="cf-email" text="Email"><input id="cf-email" name="email" type="email" required autoComplete="email" className={field} /></Field>
-      <Field id="cf-company" text="Company"><input id="cf-company" name="company" autoComplete="organization" className={field} /></Field>
       {!hiring && (
-        <Field id="cf-website" text="Website"><input id="cf-website" name="website" type="text" inputMode="url" placeholder="yourstore.com" autoComplete="url" className={field} /></Field>
-      )}
-      {!hiring && (
-        <>
-          <Field id="cf-interest" text={contact.interestLabel}>
-            <Select id="cf-interest" name="interest" options={contact.interests} required value={interest} onChange={setInterest} />
-          </Field>
-          <Field id="cf-deadline" text={contact.deadlineLabel}>
-            <Select id="cf-deadline" name="deadline" options={contact.deadlines} required />
-          </Field>
-        </>
-      )}
-      {(role === "brand" || role === "software") && (
-        <Field id="cf-team" text={contact.teamLabel} help={contact.optionalHelp}>
-          <Select id="cf-team" name="team" options={contact.teamSizes} />
-        </Field>
-      )}
-      {role === "brand" && (
-        <Field id="cf-sales" text={contact.salesLabel} help={contact.optionalHelp}>
-          <Select id="cf-sales" name="sales" options={contact.sales} />
-        </Field>
+        <Field id="cf-website" text="Website" wide><input id="cf-website" name="website" type="text" inputMode="url" required placeholder="yourstore.com" autoComplete="url" className={field} /></Field>
       )}
       <Field id="cf-message" text={messageLabel} wide>
         <textarea id="cf-message" name="message" required rows={4} className={`${field} resize-y`} />
       </Field>
-      {/* Screenshots or files, attached to the email (up to 4 MB in total) */}
+
+      {/* The extras, folded away: timeline, team size, monthly sales and files */}
       {!hiring && (
-        <Field id="cf-files" text={contact.filesLabel} help={tooBig ? contact.filesTooBig : contact.filesHelp} wide>
-          <input
-            id="cf-files"
-            name="files"
-            type="file"
-            multiple
-            accept="image/*,.pdf"
-            onChange={(e) => setTooBig([...(e.target.files ?? [])].reduce((n, f) => n + f.size, 0) > MAX_FILES)}
-            className={`${field} cursor-pointer py-2 file:mr-4 file:cursor-pointer file:rounded-ui file:border-0 file:bg-sheet file:px-3 file:py-1.5 file:text-[14px] file:text-ink ${tooBig ? "border-accent" : ""}`}
-          />
-        </Field>
+        <details className="group/more sm:col-span-2">
+          <summary className="small flex cursor-pointer list-none items-center gap-2 text-muted transition-colors hover:text-ink [&::-webkit-details-marker]:hidden">
+            <svg aria-hidden viewBox="0 0 12 12" className="size-3 transition-transform group-open/more:rotate-45" fill="none" stroke="currentColor" strokeWidth="1.3" strokeLinecap="round"><path d="M6 1.5v9M1.5 6h9" /></svg>
+            {contact.moreLabel}
+          </summary>
+          <div className="mt-4 grid gap-x-4 gap-y-4 sm:grid-cols-2">
+            <Chips name="deadline" label={contact.deadlineLabel} options={contact.deadlines.map((v) => ({ value: v, text: v }))} value={deadline} onChange={setDeadline} />
+            <Field id="cf-team" text={contact.teamLabel}>
+              <Select id="cf-team" name="team" options={contact.teamSizes} />
+            </Field>
+            {roleKey !== "software" && (
+              <Field id="cf-sales" text={contact.salesLabel}>
+                <Select id="cf-sales" name="sales" options={contact.sales} />
+              </Field>
+            )}
+            {/* Screenshots or files, attached to the email (up to 4 MB in total) */}
+            <Field id="cf-files" text={contact.filesLabel} help={tooBig ? contact.filesTooBig : contact.filesHelp} wide>
+              <input
+                id="cf-files"
+                name="files"
+                type="file"
+                multiple
+                accept="image/*,.pdf"
+                onChange={(e) => setTooBig([...(e.target.files ?? [])].reduce((n, f) => n + f.size, 0) > MAX_FILES)}
+                className={`${field} cursor-pointer py-2 file:mr-4 file:cursor-pointer file:rounded-ui file:border-0 file:bg-sheet file:px-3 file:py-1.5 file:text-[14px] file:text-ink ${tooBig ? "border-accent" : ""}`}
+              />
+            </Field>
+          </div>
+        </details>
       )}
 
-      <div className="mt-2 flex flex-wrap items-center gap-x-5 gap-y-3 sm:col-span-2">
-        <Button type="submit" accent disabled={status === "sending" || tooBig}>
-          {status === "sending" ? "Sending…" : contact.button}
-        </Button>
-        <p className="small text-muted">
-          {contact.emailLine} <a href={`mailto:${email}`} className="link">{email}</a>
-        </p>
+      {/* Last, and optional: which describes them (picking hiring drops the project questions) */}
+      <Chips name="role" label={contact.roleLabel} options={Object.values(contact.roles).map((v) => ({ value: v, text: v }))} value={role} onChange={setRole} />
+
+      <div className="mt-2 flex flex-col gap-3 sm:col-span-2">
+        {!hiring && <p className="small text-muted">{contact.nextLine}</p>}
+        <div className="flex flex-wrap items-center gap-x-5 gap-y-3">
+          <Button type="submit" accent disabled={status === "sending" || tooBig}>
+            {status === "sending" ? "Sending…" : contact.button}
+          </Button>
+          <p className="small text-muted">
+            {contact.emailLine} <a href={`mailto:${email}`} className="link">{email}</a>
+          </p>
+        </div>
         <p aria-live="polite" className="small w-full text-muted empty:hidden">
           {status === "error" ? `That didn’t send. Please email ${email} instead.` : ""}
         </p>

@@ -554,15 +554,15 @@ export const closing = {
   },
 };
 
-// The contact form. The first question decides what else it asks: people hiring skip the project
-// questions, team size shows for brands and software teams, monthly sales for brands only. The open
-// box's label follows the offer picked. The offers' buttons open it with their option picked.
+// The contact form. The offer comes first (picked already when they arrive from an offer's button),
+// then name, email, website and the message; everything else is optional, the extras folded away.
+// The open box's label follows the offer picked; people hiring skip the project questions.
 export const contact = {
   heading: "Let’s talk about what’s next",
-  body: "Tell me where things stand and what’s on your plate. I reply by email, usually within two business days.",
-  roleLabel: "Which describes you?",
+  body: "A few lines is plenty. Tell me what you’re working on and where you’re stuck.",
+  roleLabel: "Which describes you? (optional)",
   roles: { brand: "Shopify brand", software: "Ecommerce software company", hiring: "I’m hiring", other: "Something else" },
-  interestLabel: "Interested in",
+  interestLabel: "What are you interested in?",
   // The offers, with their prices, plus a catch-all
   interests: ["Ask Paige, $300 call", "Single project, from $750", "Refresh, from $2,500", "Not sure yet"],
   deadlineLabel: "Timeline",
@@ -572,6 +572,8 @@ export const contact = {
   salesLabel: "Monthly sales, roughly",
   sales: ["Under $10K", "$10K to $25K", "$25K to $100K", "Over $100K"],
   optionalHelp: "Helps me scope. Skip it if you’d rather.",
+  // The fold that holds the optional extras (timeline, team size, sales, files)
+  moreLabel: "Add more detail (optional)",
   // Screenshots or files to attach (not shown to people hiring)
   filesLabel: "Screenshots or files",
   filesHelp: "Optional. Images or PDFs, up to 4 MB in total.",
@@ -583,6 +585,8 @@ export const contact = {
     hiring: "Tell me about the role and the team.",
   },
   button: "Send it",
+  // Just above the button: what happens after they send
+  nextLine: "I reply within two business days. If we’re a fit, you get a fixed-price scope before anything starts.",
   emailLine: "Prefer email?",
   success: "Got it. I’ll read this and reply by email. If we’re a fit, I send a written scope with a fixed price, plus a short intake form for tools and contacts. Nothing starts until you say yes.",
 };
