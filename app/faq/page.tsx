@@ -6,7 +6,7 @@ import { JsonLd } from "@/components/JsonLd";
 
 export const metadata: Metadata = {
   title: `${faq.label} · ${site.logo}`,
-  description: faq.body,
+  description: faq.description,
   alternates: { canonical: "/faq" },
 };
 

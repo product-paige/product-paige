@@ -26,7 +26,7 @@ export function Hotspot({ x, y, text }: HotspotNote) {
   const vertical = y > 50 ? "bottom-full mb-2.5" : "top-full mt-2.5";
 
   return (
-    <span ref={ref} className={`group/spot absolute size-[22px] -translate-x-1/2 -translate-y-1/2 hover:z-4 focus-within:z-4 ${open ? "z-4" : "z-2"}`} style={{ left: `${x}%`, top: `${y}%` }}>
+    <span ref={ref} className={`group/spot absolute size-[18px] sm:size-[22px] -translate-x-1/2 -translate-y-1/2 hover:z-4 focus-within:z-4 ${open ? "z-4" : "z-2"}`} style={{ left: `${x}%`, top: `${y}%` }}>
       <button
         type="button"
         aria-label="Why it’s designed this way"
@@ -36,7 +36,7 @@ export function Hotspot({ x, y, text }: HotspotNote) {
       >
         {/* A soft ring that pulses out, then the dot */}
         <span aria-hidden className="hotspot-pulse absolute inset-0 rounded-full bg-accent" />
-        <span aria-hidden className="relative grid size-[22px] place-items-center rounded-full bg-accent shadow-[0_0_0_3px_rgb(255_255_255/0.9),0_2px_6px_rgb(0_0_0/0.25)]">
+        <span aria-hidden className="relative grid size-[18px] place-items-center rounded-full bg-accent sm:size-[22px] shadow-[0_0_0_3px_rgb(255_255_255/0.9),0_2px_6px_rgb(0_0_0/0.25)]">
           <span className="size-1.5 rounded-full bg-white" />
         </span>
       </button>

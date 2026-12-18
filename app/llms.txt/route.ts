@@ -10,7 +10,7 @@ export function GET() {
     "",
     `> ${site.metaDescription}`,
     "",
-    about.body,
+    ...about.body.flatMap((para, i) => (i ? ["", para] : [para])),
     "",
     `## ${services.title}`,
     ...approachPage.phases.map((p) => `- ${p.title}: ${p.body}`),
@@ -23,7 +23,7 @@ export function GET() {
     "",
     "## Contact",
     `- Email: ${site.email}`,
-    `- Based in ${site.location}, working remotely`,
+    `- Based in ${site.location}`,
   ];
   return new Response(lines.join("\n") + "\n", { headers: { "Content-Type": "text/plain; charset=utf-8" } });
 }

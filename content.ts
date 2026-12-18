@@ -58,7 +58,7 @@ export const site = {
   // The title and description search results and link previews show for the home page
   seoTitle: "Shopify design and ecommerce marketing | Product Paige",
   metaDescription:
-    "Web design, content and lifecycle for small Shopify brands and ecommerce software teams. Start with a $300 call or scope a project.",
+    "Product marketing, UX design and Shopify builds for small brands and the software teams behind them. Start with a $300 Ask Paige call or a fixed-price project.",
 };
 
 // An accent underline marks the menu item whose section is on screen.
@@ -210,7 +210,7 @@ export const offers = {
       body: "One piece of work with a fixed price and a clear finish line.",
       points: ["Landing pages", "Email flows", "Shopify sections"],
       button: "Start a project",
-      interest: "Project, from $750",
+      interest: "Single project, from $750",
     },
     {
       name: "Refresh",
@@ -474,6 +474,8 @@ export const faq = {
   label: "FAQs",
   heading: "Questions I get asked",
   body: "Anything else, just ask.",
+  // What search results and link previews show for the /faq page
+  description: "Prices, timelines and how working with Product Paige runs: Ask Paige for $300, single projects from $750 and refreshes from $2,500, all at a fixed price.",
   items: [
     { q: "How much does it cost?", a: "Ask Paige is $300 flat. Single projects start at $750 and refreshes at $2,500. You get a fixed price in writing before anything starts." },
     { q: "How long does it take?", a: "Ask Paige is a three-hour session. A single project takes one to two weeks, and a refresh three to four." },
@@ -483,6 +485,19 @@ export const faq = {
     { q: "What do I get at the end?", a: "The work, live, plus the Figma files, copy, code and templates. All yours." },
     { q: "What happens if the scope changes?", a: "Small tweaks are included. Anything new gets a written quote first." },
     { q: "Do you do monthly retainers?", a: "No. Every job is a fixed-price project. Need more? We scope the next one." },
+  ],
+};
+
+// The page shown for a link that goes nowhere
+export const notFound = {
+  label: "404",
+  heading: "This page wandered off",
+  body: "The link may be old, or the page has moved. Everything that’s here is a click away.",
+  home: "Back to the homepage",
+  links: [
+    { label: "Projects", href: "/#projects" },
+    { label: "Services", href: "/#services" },
+    { label: "Scrapbook", href: "/#blog" },
   ],
 };
 
@@ -524,7 +539,7 @@ export const legal = {
 };
 
 export const closing = {
-  footer: "Based in Kitchener, Ontario, working remotely",
+  footer: "Based in Kitchener, Ontario",
   // The footer's link columns' headings.
   pagesHeading: "Pages",
   postsHeading: "Latest posts",
@@ -549,7 +564,7 @@ export const contact = {
   roles: { brand: "Shopify brand", software: "Ecommerce software company", hiring: "I’m hiring", other: "Something else" },
   interestLabel: "Interested in",
   // The offers, with their prices, plus a catch-all
-  interests: ["Ask Paige, $300 call", "Project, from $750", "Refresh, from $2,500", "Not sure yet"],
+  interests: ["Ask Paige, $300 call", "Single project, from $750", "Refresh, from $2,500", "Not sure yet"],
   deadlineLabel: "Timeline",
   deadlines: ["No fixed date", "Within a month", "1 to 3 months", "It’s urgent"],
   teamLabel: "Team size",

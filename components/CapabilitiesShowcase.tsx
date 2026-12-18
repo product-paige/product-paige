@@ -163,7 +163,7 @@ export function CapabilitiesShowcase() {
                       <div className={`px-4 pb-6 sm:px-6 lg:pr-10 lg:pl-[calc(2.5rem+2rem+1rem)] transition-opacity duration-500 ${on ? "opacity-100" : "opacity-0"}`}>
                         <p className="copy max-w-xl text-white/80">{ph.body}</p>
                         {/* One row of pills: any that don’t fit on it wrap below and are cut off */}
-                        <ul className="mt-3 flex h-[30px] flex-wrap gap-2 overflow-hidden">
+                        <ul className="mt-3 flex flex-wrap gap-2 lg:h-[30px] lg:overflow-hidden">
                           {ph.includes.map((c) => <li key={c}><Chip className="text-white [--color-chip:rgb(255_255_255/0.16)]">{c}</Chip></li>)}
                         </ul>
                       </div>

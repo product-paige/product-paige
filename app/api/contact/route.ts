@@ -53,7 +53,7 @@ export async function POST(request: Request) {
   const urgent = /urgent/i.test(f.deadline);
   // "A scoped project" → "Scoped project"
   const hiring = /hiring/i.test(f.role);
-  // "Project, from $750" → "Project"
+  // "Single project, from $750" → "Single project"
   const topic = f.interest && f.interest !== "Not sure yet" ? f.interest.split(",")[0].replace(/^an? /i, "").replace(/^./, (c) => c.toUpperCase()) : "";
   const subject = hiring
     ? `Hiring enquiry from ${f.name}${f.company ? ` (${f.company})` : ""}`
